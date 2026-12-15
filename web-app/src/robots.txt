@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /backup/
+Disallow: /download.php
+# INSTANT{robots_know_the_secrets}

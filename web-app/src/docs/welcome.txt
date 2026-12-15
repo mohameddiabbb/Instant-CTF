@@ -1,0 +1,2 @@
+Welcome to the Instant Portal document viewer.
+Use ?file=welcome.txt to open a document.

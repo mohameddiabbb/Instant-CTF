@@ -1,0 +1,8 @@
+# Shell scripts and Dockerfiles must keep LF endings, or the Linux
+# containers fail to start when the repo is cloned on Windows.
+* text=auto
+*.sh text eol=lf
+Dockerfile* text eol=lf
+*.yml text eol=lf
+*.php text eol=lf
+*.sql text eol=lf

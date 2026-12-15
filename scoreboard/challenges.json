@@ -1,0 +1,142 @@
+{
+  "_comment": "INSTRUCTOR ONLY: contains every flag. Do not share. Per the event rules there are no hints and descriptions never name the vulnerability. Optional per-challenge 'hints': [..] is still supported by the loader if you change your mind.",
+  "target": "http://localhost:8080",
+  "challenges": [
+    {
+      "id": "W1",
+      "name": "First Look",
+      "category": "Web",
+      "value": 50,
+      "description": "Start where any visitor starts. This site has more to say than its home page shows.\n\nTarget: {target}",
+      "flag": "INSTANT{robots_know_the_secrets}"
+    },
+    {
+      "id": "W2",
+      "name": "Leftovers",
+      "category": "Web",
+      "value": 100,
+      "description": "Not everything on this web server was meant to be public.\n\nTarget: {target}",
+      "flag": "INSTANT{never_leave_backups_in_webroot}"
+    },
+    {
+      "id": "W3",
+      "name": "Vault",
+      "category": "Web",
+      "value": 200,
+      "description": "The portal's database has a vault. Read the secret inside it.\n\nTarget: {target}",
+      "flag": "INSTANT{3rr0r_b4s3d_sqli}"
+    },
+    {
+      "id": "W4",
+      "name": "Invoices",
+      "category": "Web",
+      "value": 100,
+      "description": "Log in and look at your invoices. There is a flag in an invoice that isn't yours.\n\nTarget: {target}",
+      "flag": "INSTANT{idor_reveals_the_admin}"
+    },
+    {
+      "id": "W5",
+      "name": "Staff Only",
+      "category": "Web",
+      "value": 150,
+      "description": "The admin area at /admin/ is not for you. Get in anyway.\n\nTarget: {target}",
+      "flag": "INSTANT{the_cookie_said_i_was_admin}"
+    },
+    {
+      "id": "W6",
+      "name": "Front Door",
+      "category": "Web",
+      "value": 100,
+      "description": "Log in to the portal as admin. Nobody will tell you the password.\n\nTarget: {target}",
+      "flag": "INSTANT{or_1_equals_1_still_works}"
+    },
+    {
+      "id": "W7",
+      "name": "Catalogue",
+      "category": "Web",
+      "value": 250,
+      "description": "The product catalogue knows more than just products.\n\nTarget: {target}",
+      "flag": "INSTANT{union_select_your_way_in}"
+    },
+    {
+      "id": "W8",
+      "name": "Search",
+      "category": "Web",
+      "value": 100,
+      "description": "There is a flag on the search page, but the page will never show it to you on its own.\n\nTarget: {target}",
+      "flag": "INSTANT{reflected_and_unescaped}"
+    },
+    {
+      "id": "W9",
+      "name": "Feedback",
+      "category": "Web",
+      "value": 250,
+      "description": "An administrator reads every piece of feedback left on the portal. Their session is worth a flag.\n\nTarget: {target}",
+      "flag": "INSTANT{stored_xss_ate_the_admin_cookie}"
+    },
+    {
+      "id": "W10",
+      "name": "API",
+      "category": "Web",
+      "value": 200,
+      "description": "The portal API has a response reserved for admins.\n\nTarget: {target}",
+      "flag": "INSTANT{alg_none_is_not_a_signature}"
+    },
+    {
+      "id": "W11",
+      "name": "Documents",
+      "category": "Web",
+      "value": 200,
+      "description": "The document download page. There is a flag in a private folder on the server: /var/www/private/\n\nTarget: {target}",
+      "flag": "INSTANT{dot_dot_slash_to_freedom}"
+    },
+    {
+      "id": "W12",
+      "name": "Preview",
+      "category": "Web",
+      "value": 250,
+      "description": "The portal offers to preview links for you.\n\nTarget: {target}",
+      "flag": "INSTANT{the_server_fetched_itself}"
+    },
+    {
+      "id": "N3",
+      "name": "Internal Service",
+      "category": "Network",
+      "value": 200,
+      "description": "Something on this server is listening, but not for you. Find it and get its admin page.\n\nTarget: {target}",
+      "flag": "INSTANT{localhost_was_never_safe}"
+    },
+    {
+      "id": "W13",
+      "name": "Shell I",
+      "category": "Server",
+      "value": 300,
+      "description": "Run a command on the server and read /var/www/flag_w13.txt\n\nTarget: {target}",
+      "flag": "INSTANT{uploads_folder_runs_code}"
+    },
+    {
+      "id": "W14",
+      "name": "Shell II",
+      "category": "Server",
+      "value": 150,
+      "description": "There is more than one way onto this server. Find a second one and read /var/www/flag_w14.txt\n\nTarget: {target}",
+      "flag": "INSTANT{ping_became_a_shell}"
+    },
+    {
+      "id": "FOOTHOLD",
+      "name": "Foothold",
+      "category": "Server",
+      "value": 100,
+      "description": "You are on the box. Find user.txt and submit its contents.\n\nTarget: {target}",
+      "flag": "INSTANT{foothold_on_the_box}"
+    },
+    {
+      "id": "ROOT",
+      "name": "Root",
+      "category": "Server",
+      "value": 300,
+      "description": "Become root and submit the contents of /root/root.txt\n\nTarget: {target}",
+      "flag": "INSTANT{r00t3d_th3_1nst4nt_b0x}"
+    }
+  ]
+}

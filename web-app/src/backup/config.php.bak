@@ -1,0 +1,8 @@
+; Instant Portal configuration backup
+; INSTANT{never_leave_backups_in_webroot}
+
+[database]
+host = 127.0.0.1
+name = instant_portal
+user = webadmin
+pass = SpeedForce_2026!

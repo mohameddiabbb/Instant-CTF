@@ -1,0 +1,55 @@
+# ===== Real people / credentials =====
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+scoreboard/students.csv
+scoreboard/student_logins.csv
+# The current "example" file holds a filled-in login, so it stays local too.
+scoreboard/students.example.csv
+
+# ===== Instructor-only: guides, answer keys, solution paths =====
+CHALLENGE_MAP.md
+**/flags.md
+**/*WALKTHROUGH*.md
+**/*INSTRUCTOR*.md
+scoreboard/SCOREBOARD_GUIDE.md
+web-app/README.md
+web-app/INSTALL_FOR_PRIVESC.md
+privesc-box/README.md
+privesc-box/INTEGRATION.md
+privesc-box/test/
+
+# NOTE: flag files and scoreboard/challenges.json ARE committed, because the
+# Docker builds and the CTFd loader need them. Keep this repository PRIVATE.
+
+# ===== Superseded Flask version (contains its own full answer key) =====
+web-app/_flask_v1/
+
+# ===== Database dumps and runtime data =====
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.sql.gz
+*backup*.sql
+web-app/src/uploads/*
+!web-app/src/uploads/.keep
+
+# ===== Caches, temp files, OS / editor, tooling =====
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+.vercel/
+*.log
+*.tmp
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+_to_delete/

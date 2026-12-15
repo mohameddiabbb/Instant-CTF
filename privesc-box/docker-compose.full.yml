@@ -1,0 +1,24 @@
+# =============================================================================
+#  Instant Academy CTF — FULL event box (web app + privilege escalation)
+#  ⚠️ Deliberately vulnerable. Run only on the isolated CTF LAN.
+#
+#  Build context is the PARENT folder (web_pentest_CTF/) so it can see both
+#  privesc-box/ and web-app/. Run this file from inside privesc-box/:
+#
+#     docker compose -f docker-compose.full.yml up -d --build
+#
+#  Then browse http://localhost:8080  (the vulnerable portal).
+#  SSH on 2222 is realism only (password auth off).
+# =============================================================================
+services:
+  ctf-box:
+    build:
+      context: ..
+      dockerfile: privesc-box/Dockerfile.full
+    image: instant-ctf/ctf-box:latest
+    container_name: instant-ctf-box
+    hostname: portal-srv
+    ports:
+      - "8080:80"     # vulnerable web portal (the way IN)
+      - "2222:22"     # sshd — realism / network enum only
+    restart: unless-stopped

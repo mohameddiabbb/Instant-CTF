@@ -1,0 +1,55 @@
+# =============================================================================
+#  INSTANT ACADEMY CTF  —  FULL EVENT BOX  (web app + privilege escalation)
+# =============================================================================
+#  ⚠️  DELIBERATELY VULNERABLE TRAINING ENVIRONMENT  ⚠️
+#      Web RCE (insecure upload / command injection) lands the student as
+#      www-data; they then escalate to root. Do NOT expose outside the lab.
+#
+#  BUILD CONTEXT = the parent folder that holds BOTH `privesc-box/` and
+#  `web-app/` (i.e. web_pentest_CTF/). Build from there:
+#      docker compose -f privesc-box/docker-compose.full.yml up -d --build
+#  or:
+#      docker build -f privesc-box/Dockerfile.full -t instant-ctf/ctf-box .
+# =============================================================================
+FROM ubuntu:22.04
+ENV DEBIAN_FRONTEND=noninteractive
+
+# --- OS + privesc tooling + web tier (Apache/PHP) + MariaDB, one image --------
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        openssh-server sudo cron python3 libcap2-bin vim-tiny less tar curl nano \
+        iproute2 procps ca-certificates \
+        apache2 php libapache2-mod-php php-mysqli php-curl \
+        mariadb-server mariadb-client \
+    && rm -rf /var/lib/apt/lists/*
+
+# --- privilege-escalation layer (users, sudo/cron/caps, root flag) ------------
+COPY privesc-box/provision/ /opt/ctf-provision/
+RUN chmod +x /opt/ctf-provision/provision.sh \
+    && /opt/ctf-provision/provision.sh \
+    && rm -rf /opt/ctf-provision
+
+# --- web application (served by Apache+mod_php as www-data) --------------------
+COPY web-app/src/  /var/www/html/
+COPY web-app/internal/ /opt/internal/
+COPY web-app/bot/      /opt/bot/
+COPY web-app/sql/      /opt/sql/
+# flag + foothold files OUTSIDE the webroot (need RCE/traversal, not HTTP)
+COPY web-app/deploy/user.txt     /var/www/user.txt
+COPY web-app/deploy/flag_w13.txt /var/www/flag_w13.txt
+COPY web-app/deploy/flag_w14.txt /var/www/flag_w14.txt
+COPY web-app/deploy/private/     /var/www/private/
+
+RUN rm -f /var/www/html/index.html \
+ && mkdir -p /var/www/html/uploads \
+ && chown -R www-data:www-data /var/www/html/uploads /var/www/html \
+ && chmod 0644 /var/www/user.txt /var/www/flag_w13.txt /var/www/flag_w14.txt /var/www/private/flag_lfi.txt \
+ && mkdir -p /var/run/sshd /var/run/mysqld \
+ && chown mysql:mysql /var/run/mysqld
+# NOTE: do NOT add a handler-deny for /var/www/html/uploads — an uploaded .php
+# MUST execute (default mod_php). That is the W13 RCE that yields www-data.
+
+COPY privesc-box/provision/entrypoint.full.sh /usr/local/bin/entrypoint.sh
+RUN chmod +x /usr/local/bin/entrypoint.sh
+
+EXPOSE 22 80
+CMD ["/usr/local/bin/entrypoint.sh"]

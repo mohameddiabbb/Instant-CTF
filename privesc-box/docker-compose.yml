@@ -1,0 +1,27 @@
+# =============================================================================
+#  Instant Academy CTF — privilege-escalation box
+#  ⚠️ Deliberately vulnerable training target. Run only on the isolated CTF LAN.
+# =============================================================================
+#
+#  Build & run:
+#     docker compose up -d --build
+#
+#  Simulate the post-RCE foothold (what the web app's RCE gives the student):
+#     docker compose exec --user www-data privesc-box bash
+#
+#  Tear down:
+#     docker compose down
+# =============================================================================
+services:
+  privesc-box:
+    build: .
+    image: instant-ctf/privesc-box:latest
+    container_name: instant-privesc-box
+    hostname: portal-srv
+    # SSH exposed only for realism / network enumeration (password auth is off).
+    ports:
+      - "2222:22"
+    # The intended foothold is the web app's RCE. If the web-app thread ships a
+    # container, add it here on the same network; or mount its code into this
+    # box so Apache/PHP serves it as www-data. See INTEGRATION.md.
+    restart: unless-stopped

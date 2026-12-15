@@ -1,0 +1,23 @@
+services:
+  db:
+    image: mariadb:10.11
+    environment:
+      MARIADB_ROOT_PASSWORD: rootpw
+      MARIADB_DATABASE: instant_portal
+      MARIADB_USER: webadmin
+      MARIADB_PASSWORD: SpeedForce_2026!
+    volumes:
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+  web:
+    build: .
+    container_name: instant-portal-web
+    ports:
+      - "8080:80"
+    environment:
+      DB_HOST: db
+      DB_NAME: instant_portal
+      DB_USER: webadmin
+      DB_PASS: SpeedForce_2026!
+    depends_on:
+      - db
+    restart: unless-stopped

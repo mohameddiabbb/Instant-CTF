@@ -1,0 +1,71 @@
+# Instant Academy CTF — CTFd scoreboard
+# Start:   docker compose up -d
+# Open:    http://localhost:8000
+# Load:    docker compose run --rm loader            (creates admin + all challenges)
+# Students: docker compose run --rm loader create_students.py students.csv
+#
+# Runs separately from the target box (portal on :8080). Data persists in
+# Docker volumes; `docker compose down -v` wipes the scoreboard completely.
+
+services:
+  ctfd:
+    image: ctfd/ctfd:3.7.7
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - SECRET_KEY=${CTFD_SECRET_KEY:-change-me-instant-academy-ctf}
+      - DATABASE_URL=mysql+pymysql://ctfd:ctfd@db/ctfd
+      - REDIS_URL=redis://cache:6379
+      - UPLOAD_FOLDER=/var/uploads
+      - LOG_FOLDER=/var/log/CTFd
+      - ACCESS_LOG=-
+      - ERROR_LOG=-
+      - REVERSE_PROXY=false
+      - WORKERS=2
+    volumes:
+      - ctfd_uploads:/var/uploads
+      - ctfd_logs:/var/log/CTFd
+    depends_on:
+      - db
+      - cache
+
+  db:
+    image: mariadb:10.11
+    restart: unless-stopped
+    environment:
+      - MARIADB_ROOT_PASSWORD=ctfd-root
+      - MARIADB_USER=ctfd
+      - MARIADB_PASSWORD=ctfd
+      - MARIADB_DATABASE=ctfd
+    command: [mysqld, --character-set-server=utf8mb4, --collation-server=utf8mb4_unicode_ci, --wait_timeout=28800, --log-warnings=0]
+    volumes:
+      - ctfd_db:/var/lib/mysql
+
+  cache:
+    image: redis:7-alpine
+    restart: unless-stopped
+
+  # One-shot helper: runs the loader scripts with the Python already inside
+  # the CTFd image, so nothing needs installing on the host.
+  loader:
+    image: ctfd/ctfd:3.7.7
+    profiles: ["tools"]
+    user: root            # so it can write student_logins.csv into this folder
+    entrypoint: ["python", "-u"]
+    command: ["load_challenges.py"]
+    working_dir: /scoreboard
+    environment:
+      - CTFD_URL=http://ctfd:8000
+      - CTFD_ADMIN_NAME=${CTFD_ADMIN_NAME:-admin}
+      - CTFD_ADMIN_EMAIL=${CTFD_ADMIN_EMAIL:-admin@instant.academy}
+      - CTFD_ADMIN_PASSWORD=${CTFD_ADMIN_PASSWORD:-ChangeMe-Instant-2026}
+    volumes:
+      - ./:/scoreboard
+    depends_on:
+      - ctfd
+
+volumes:
+  ctfd_uploads:
+  ctfd_logs:
+  ctfd_db:
