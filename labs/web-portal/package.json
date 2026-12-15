@@ -1,0 +1,15 @@
+{
+  "name": "instant-portal-web-lab",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Deliberately vulnerable training web app (Instant Academy CTF). Isolated lab, not part of the platform.",
+  "type": "module",
+  "engines": { "node": "22.x" },
+  "scripts": {
+    "dev": "node dev-server.mjs",
+    "test": "node test/lab.test.mjs"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.3"
+  }
+}
